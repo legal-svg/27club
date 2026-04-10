@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>27 CLUB – RANJ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;600;700;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--amber:#F5A800;--red:#FF1A1A;--black:#080808;--dark:#111;--mid:#181818;--border:#242424;}
+html,body{height:100%;background:var(--black);}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;font-family:'Inter',sans-serif;color:#e0e0e0;padding:20px;position:relative;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 50% at 50% 0%,#F5A80008,transparent 60%),radial-gradient(ellipse 40% 30% at 90% 90%,#FF1A1A07,transparent 60%);}
+
+.shell{background:rgba(8,8,8,0.97);border-radius:22px;border:1px solid #1e1e1e;box-shadow:0 0 0 1px #ffffff05,0 50px 120px #000e;width:100%;max-width:720px;overflow:hidden;}
+
+/* HERO */
+.hero{padding:26px 28px 22px;border-bottom:1px solid #141414;display:flex;align-items:center;gap:20px;}
+.logo-box{width:96px;height:96px;flex-shrink:0;border-radius:12px;overflow:hidden;background:#000;border:1px solid #1e1e1e;display:flex;align-items:center;justify-content:center;}
+.logo-box img{width:100%;height:100%;object-fit:contain;}
+.hero-text .artist{font-size:10px;letter-spacing:4px;color:#555;text-transform:uppercase;font-weight:600;margin-bottom:5px;}
+.hero-text .album{font-size:28px;font-weight:900;color:var(--amber);letter-spacing:-0.5px;line-height:1;text-shadow:0 0 40px #F5A80022;}
+.hero-text .meta{font-size:10px;color:#3a3a3a;letter-spacing:2px;margin-top:6px;text-transform:uppercase;}
+
+/* SCREEN */
+.screen-wrap{padding:18px 28px 0;}
+.screen{background:#0b0b0b;border-radius:12px;border:1px solid #1a1a1a;padding:14px 16px;box-shadow:inset 0 2px 12px #000;}
+.sc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+.sc-left{flex:1;overflow:hidden;}
+.tnum{font-family:'Share Tech Mono',monospace;font-size:9px;color:#444;letter-spacing:2px;margin-bottom:3px;}
+.tname{font-size:14px;font-weight:700;color:var(--amber);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0.3px;}
+.dot{width:7px;height:7px;border-radius:50%;background:#1e1e1e;transition:all .3s;flex-shrink:0;margin-top:4px;}
+.dot.on{background:var(--red);box-shadow:0 0 8px var(--red);animation:blink 1.2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.wf{height:30px;display:flex;align-items:flex-end;gap:1.5px;cursor:pointer;margin:8px 0 5px;}
+.ws{flex:1;border-radius:1px 1px 0 0;transition:background .08s;}
+.prog{height:2px;background:#1a1a1a;border-radius:2px;cursor:pointer;position:relative;}
+.progf{height:100%;background:var(--amber);border-radius:2px;transition:width .4s linear;position:relative;}
+.progf::after{content:'';position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 6px var(--amber);}
+.times{display:flex;justify-content:space-between;margin-top:5px;}
+.t{font-family:'Share Tech Mono',monospace;font-size:10px;color:#383838;letter-spacing:1px;}
+
+/* CONTROLS */
+.ctrls{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;}
+.cb{background:none;border:none;cursor:pointer;color:#484848;transition:all .15s;display:flex;align-items:center;justify-content:center;border-radius:50%;padding:8px;}
+.cb:hover{color:var(--amber);transform:scale(1.1);}
+.cb:active{transform:scale(.92);}
+.cb.lit{color:var(--red);}
+.pb{width:54px;height:54px;border-radius:50%;background:var(--amber);color:#000!important;box-shadow:0 0 0 0 #F5A80033;transition:all .2s;}
+.pb:hover{background:#ffba1a;box-shadow:0 0 28px #F5A80055;transform:scale(1.07)!important;}
+
+/* KNOBS */
+.knob-row{display:flex;align-items:center;justify-content:center;gap:28px;padding:10px 28px 16px;}
+.kw{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.knob{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#2a2a2e,#111114);border:1.5px solid #2e2e32;position:relative;cursor:grab;box-shadow:0 4px 12px #000a,inset 0 1px 0 #ffffff08;user-select:none;transition:border-color .2s;}
+.knob:hover{border-color:#444;}
+.knob-ind{position:absolute;width:3px;height:12px;background:var(--amber);border-radius:2px;left:50%;transform-origin:bottom center;bottom:50%;margin-left:-1.5px;transition:transform .05s;opacity:.8;}
+.kl{font-size:8px;color:#363636;letter-spacing:2px;text-transform:uppercase;font-weight:600;}
+.kv{font-family:'Share Tech Mono',monospace;font-size:9px;color:#4a4a4a;letter-spacing:1px;}
+
+/* VOL */
+.vol-row{display:flex;align-items:center;gap:10px;padding:0 28px 16px;}
+.vic{color:#2e2e2e;flex-shrink:0;}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:2px;background:#1a1a1a;border-radius:2px;outline:none;cursor:pointer;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:var(--amber);cursor:pointer;box-shadow:0 0 6px #F5A80044;}
+
+.div{height:1px;background:#121212;margin:0 28px;}
+
+/* PADS */
+.pad-section{padding:18px 28px 0;}
+.pad-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.plbl{font-size:8px;letter-spacing:3px;color:#2e2e2e;text-transform:uppercase;font-weight:600;}
+.sp-btn{display:flex;align-items:center;gap:5px;background:#1DB954;color:#000;border:none;border-radius:20px;padding:5px 12px;font-size:10px;font-weight:700;letter-spacing:.5px;cursor:pointer;text-decoration:none;transition:all .15s;}
+.sp-btn:hover{transform:scale(1.04);box-shadow:0 4px 16px #1DB95433;}
+.pad-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding-bottom:22px;}
+.pad{aspect-ratio:1;border-radius:8px;background:linear-gradient(160deg,#131313,#0c0c0c);border:1px solid #1e1e1e;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:5px 3px;transition:all .1s;position:relative;overflow:hidden;}
+.pad::before{content:'';position:absolute;inset:0;border-radius:8px;background:linear-gradient(135deg,#F5A80012,transparent);opacity:0;transition:opacity .15s;}
+.pad:hover{border-color:#2e2e2e;transform:translateY(-1px);box-shadow:0 4px 16px #000a;}
+.pad:hover::before{opacity:1;}
+.pad.active{background:linear-gradient(160deg,#1c1000,#120b00);border-color:#F5A800aa;box-shadow:0 0 18px #F5A80033,inset 0 0 10px #F5A80011;}
+.pad.active::before{opacity:1;}
+.pad:active{transform:scale(.92)!important;}
+.pn{font-family:'Share Tech Mono',monospace;font-size:7px;color:#2e2e2e;position:absolute;top:4px;left:5px;transition:color .15s;}
+.pad.active .pn{color:#F5A800aa;}
+.pt{font-size:6px;color:#484848;text-align:center;line-height:1.3;font-weight:600;letter-spacing:.2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;width:100%;padding:0 2px;transition:color .15s;}
+.pad.active .pt{color:var(--amber);}
+
+/* BOTTOM */
+.bottom{display:flex;align-items:center;justify-content:space-between;padding:12px 28px 20px;border-top:1px solid #101010;}
+.knobs-sm{display:flex;gap:10px;}
+.ks{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#222226,#0f0f12);border:1px solid #252528;}
+.mtag{font-family:'Share Tech Mono',monospace;font-size:8px;color:#202020;letter-spacing:3px;}
+
+/* SC hidden embed */
+#sc-iframe{display:none;width:1px;height:1px;position:absolute;opacity:0;pointer-events:none;}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="logo-box">
+      <!-- 27 CLUB logo PNG embedded as data URI placeholder — replaced by actual PNG below -->
+      <img id="logoImg" src="" alt="27 CLUB" onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex'">
+      <div id="logoFallback" style="display:none;width:100%;height:100%;align-items:center;justify-content:center;flex-direction:column;">
+        <span style="color:#FF1A1A;font-size:20px;font-weight:900;font-style:italic;line-height:1;">27</span>
+        <span style="color:#FF1A1A;font-size:13px;font-weight:900;font-style:italic;">CLUB</span>
+      </div>
+    </div>
+    <div class="hero-text">
+      <div class="artist">Ranjani Ramadoss</div>
+      <div class="album">27 CLUB</div>
+      <div class="meta">2026 · Debut Mixtape · 27 Tracks</div>
+    </div>
+  </div>
+
+  <!-- SCREEN -->
+  <div class="screen-wrap">
+    <div class="screen">
+      <div class="sc-top">
+        <div class="sc-left">
+          <div class="tnum" id="tnum">— / 27</div>
+          <div class="tname" id="tname">SELECT A PAD TO PLAY</div>
+        </div>
+        <div class="dot" id="dot"></div>
+      </div>
+      <div class="wf" id="wf"></div>
+      <div class="prog" id="progTrack"><div class="progf" id="progF" style="width:0%"></div></div>
+      <div class="times"><span class="t" id="tel">0:00</span><span class="t" id="tdur">0:00</span></div>
+    </div>
+  </div>
+
+  <!-- TRANSPORT -->
+  <div class="ctrls">
+    <button class="cb" id="btnS" onclick="toggleShuffle()" title="Shuffle">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+    </button>
+    <button class="cb" onclick="prevTrack()" title="Prev">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><rect x="4" y="4" width="3" height="16" rx="1"/></svg>
+    </button>
+    <button class="cb pb" id="playBtn" onclick="togglePlay()">
+      <svg id="playIco" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    </button>
+    <button class="cb" onclick="nextTrack()" title="Next">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><rect x="17" y="4" width="3" height="16" rx="1"/></svg>
+    </button>
+    <button class="cb" id="btnR" onclick="toggleRepeat()" title="Repeat">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+    </button>
+  </div>
+
+  <!-- KNOBS -->
+  <div class="knob-row">
+    <div class="kw">
+      <div class="knob" id="knobTune" data-val="50"><div class="knob-ind" id="indTune"></div></div>
+      <div class="kl">TUNE</div>
+      <div class="kv" id="vTune">0</div>
+    </div>
+    <div class="kw">
+      <div class="knob" id="knobFX" data-val="0"><div class="knob-ind" id="indFX"></div></div>
+      <div class="kl">FX</div>
+      <div class="kv" id="vFX">0%</div>
+    </div>
+    <div class="kw">
+      <div class="knob" id="knobFLTR" data-val="100"><div class="knob-ind" id="indFLTR"></div></div>
+      <div class="kl">FLTR</div>
+      <div class="kv" id="vFLTR">20k</div>
+    </div>
+    <!-- Volume -->
+    <div class="kw" style="flex:1;align-items:stretch;gap:6px;">
+      <div style="display:flex;align-items:center;gap:8px;margin-top:2px;">
+        <svg class="vic" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <input type="range" id="volSlider" min="0" max="100" value="80" oninput="setVol(this.value)" style="flex:1;">
+      </div>
+      <div class="kl" style="text-align:center;">VOL</div>
+      <div class="kv" style="text-align:center;" id="vVol">80%</div>
+    </div>
+  </div>
+
+  <div class="div"></div>
+
+  <!-- PADS -->
+  <div class="pad-section">
+    <div class="pad-hdr">
+      <div class="plbl">Track Pads — Tap to Play</div>
+      <a class="sp-btn" href="https://open.spotify.com/album/6Rc3YQSC5Afgy6zN3MsCgc" target="_blank">
+        <svg width="11" height="11" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#000"/><path fill="#1DB954" d="M16.4 16.4a.75.75 0 0 1-1.03.25c-2.84-1.74-6.4-2.13-10.6-1.17a.75.75 0 1 1-.34-1.46c4.6-1.05 8.55-.6 11.72 1.35.37.22.48.7.25 1.03zm1.4-3.1a.94.94 0 0 1-1.29.31c-3.25-2-8.2-2.57-12.03-1.4a.94.94 0 0 1-.55-1.79c4.38-1.34 9.82-.69 13.56 1.6.44.27.57.84.31 1.28zm.12-3.22c-3.9-2.32-10.35-2.53-14.08-1.4a1.12 1.12 0 1 1-.65-2.15c4.28-1.3 11.4-1.05 15.9 1.62a1.12 1.12 0 0 1-1.17 1.93z"/></svg>
+        SPOTIFY
+      </a>
+    </div>
+    <div class="pad-grid" id="padGrid"></div>
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <div class="bottom">
+    <div class="knobs-sm">
+      <div class="ks"></div><div class="ks" style="transform:rotate(30deg)"></div><div class="ks" style="transform:rotate(-20deg)"></div>
+    </div>
+    <div class="mtag">AKAI MPC · 27 CLUB EDITION</div>
+  </div>
+
+</div>
+
+<!-- Hidden SC iframe for audio -->
+<iframe id="sc-iframe" src="" allow="autoplay"></iframe>
+
+<script src="https://w.soundcloud.com/player/api.js"></script>
+<script>
+// ── LOGO ──────────────────────────────────────────────────────
+// The attached PNG is set here as a data URL. Since we can't encode
+// it in this artifact, we reference the external SC artwork as fallback.
+// When hosted, replace logoImg src with the actual PNG file path.
+document.getElementById('logoImg').src = '';
+document.getElementById('logoFallback').style.display = 'flex';
+
+// ── TRACKS ────────────────────────────────────────────────────
+const TRACKS = [
+  "YOURS!","VIRALI PAATTU","FUCK A DRUG","LOVE LETTERS","EVERYTHING IS BIRTH CONTROL",
+  "(Interlude: 27)","PRETTY WOMEN FREESTYLE","(Interlude: I'll see you)","MADRAS CHECKS","SRI DEVI",
+  "I'M JUST A WOMAN FORREAL","8oz. OF PUSSY JUICE","WHO YOU ARE","\"ONE STROKE\"","WWYD?",
+  "RELIGIOUS","GROW UP!","KAIDHI","SHOW ME!","BOTH WAYS","GET UP","CHEAT DAY","2 SIDES",
+  "VIR...","GIRL WITH THE PROBLEMS","BIRTH OF A WOMAN","27 CLUB"
+];
+
+const PLAYLIST_URL = "https://soundcloud.com/azadirecords/sets/27-club";
+
+// ── STATE ─────────────────────────────────────────────────────
+let cur = -1, playing = false, shuf = false, rep = false;
+let widget = null, scReady = false;
+let simEl = 0, simDur = TRACKS.map(()=>180+Math.floor(Math.random()*120)), simTimer = null;
+
+// ── WEB AUDIO ─────────────────────────────────────────────────
+let actx = null, gainNode = null, filterNode = null, convolverNode = null, dryGain = null, wetGain = null;
+let playbackRate = 1.0;
+
+function initAudio(){
+  if(actx) return;
+  actx = new (window.AudioContext||window.webkitAudioContext)();
+  gainNode    = actx.createGain();
+  filterNode  = actx.createBiquadFilter();
+  filterNode.type = 'lowpass';
+  filterNode.frequency.value = 20000;
+  convolverNode = actx.createConvolver();
+  dryGain = actx.createGain(); dryGain.gain.value = 1;
+  wetGain = actx.createGain(); wetGain.gain.value = 0;
+  // Synthetic reverb impulse
+  const len = actx.sampleRate * 2;
+  const imp = actx.createBuffer(2, len, actx.sampleRate);
+  for(let c=0;c<2;c++){const d=imp.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);}
+  convolverNode.buffer = imp;
+  filterNode.connect(dryGain); dryGain.connect(gainNode);
+  filterNode.connect(convolverNode); convolverNode.connect(wetGain); wetGain.connect(gainNode);
+  gainNode.connect(actx.destination);
+}
+
+// ── SOUNDCLOUD WIDGET ─────────────────────────────────────────
+function initWidget(){
+  const iframe = document.getElementById('sc-iframe');
+  iframe.src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(PLAYLIST_URL)}&auto_play=false&buying=false&liking=false&download=false&sharing=false&show_artwork=false&show_comments=false&show_playcount=false&show_user=false&hide_related=true&visual=false&color=F5A800`;
+  widget = SC.Widget(iframe);
+  widget.bind(SC.Widget.Events.READY, ()=>{
+    scReady = true;
+    widget.bind(SC.Widget.Events.PLAY_PROGRESS, (e)=>{
+      simEl = Math.floor(e.currentPosition/1000);
+      simDur[cur] = Math.floor(e.loadedProgress > 0 ? (e.currentPosition/e.loadedProgress/1000)||180 : 180);
+      updateProg();
+    });
+    widget.bind(SC.Widget.Events.PLAY, ()=>{playing=true;updateUI();});
+    widget.bind(SC.Widget.Events.PAUSE, ()=>{playing=false;updateUI();});
+    widget.bind(SC.Widget.Events.FINISH, ()=>{playing=false;if(!rep)autoNext();else{widget.seekTo(0);widget.play();}});
+    widget.bind(SC.Widget.Events.ERROR, ()=>{ startSim(); });
+  });
+}
+
+function playIndex(i){
+  cur = i; simEl = 0;
+  updatePads(); updateScreen();
+  if(scReady){
+    widget.skip(i);
+    widget.play();
+    clearInterval(simTimer);
+  } else {
+    playing = true;
+    startSim();
+  }
+  updateUI();
+  if(actx) actx.resume();
+}
+
+function startSim(){
+  clearInterval(simTimer);
+  simTimer = setInterval(()=>{
+    if(!playing) return;
+    simEl++;
+    if(simEl >= simDur[cur]){ rep ? simEl=0 : autoNext(); }
+    updateProg();
+  }, 1000);
+}
+
+// ── CONTROLS ─────────────────────────────────────────────────
+function togglePlay(){
+  if(cur===-1){ playIndex(0); return; }
+  if(scReady){ playing ? widget.pause() : widget.play(); }
+  else { playing=!playing; playing?startSim():clearInterval(simTimer); updateUI(); }
+}
+function prevTrack(){ if(simEl>3){simEl=0;if(scReady)widget.seekTo(0);return;} playIndex(cur<=0?TRACKS.length-1:cur-1); }
+function nextTrack(){ autoNext(true); }
+function autoNext(forced=false){
+  const n = shuf ? Math.floor(Math.random()*TRACKS.length) : (cur+1)%TRACKS.length;
+  playIndex(n);
+}
+function toggleShuffle(){ shuf=!shuf; document.getElementById('btnS').className='cb'+(shuf?' lit':''); }
+function toggleRepeat(){ rep=!rep; document.getElementById('btnR').className='cb'+(rep?' lit':''); }
+function setVol(v){
+  document.getElementById('vVol').textContent=v+'%';
+  if(scReady) widget.setVolume(v/100);
+  if(gainNode) gainNode.gain.value = v/100;
+}
+
+// ── UI UPDATE ─────────────────────────────────────────────────
+function updateUI(){
+  const ico=document.getElementById('playIco');
+  ico.innerHTML=playing
+    ?'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'
+    :'<polygon points="5 3 19 12 5 21 5 3"/>';
+  document.getElementById('dot').className='dot'+(playing?' on':'');
+}
+function updatePads(){
+  document.querySelectorAll('.pad').forEach((p,i)=>p.className='pad'+(i===cur?' active':''));
+}
+function updateScreen(){
+  document.getElementById('tnum').textContent=`${String(cur+1).padStart(2,'0')} / 27`;
+  document.getElementById('tname').textContent=TRACKS[cur];
+}
+function updateProg(){
+  const d=simDur[cur]||180, pct=Math.min((simEl/d)*100,100);
+  document.getElementById('progF').style.width=pct+'%';
+  document.getElementById('tel').textContent=fmt(simEl);
+  document.getElementById('tdur').textContent=fmt(d);
+  wsegs.forEach((s,i)=>{s.style.background=(i/wsegs.length)*100<=pct?'#F5A800':'#1c1c1c';});
+}
+function fmt(s){return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;}
+
+// ── WAVEFORM ─────────────────────────────────────────────────
+const wfEl = document.getElementById('wf');
+const wsegs = [];
+for(let i=0;i<55;i++){
+  const s=document.createElement('div'); s.className='ws';
+  s.style.height=(5+Math.random()*25)+'px'; s.style.background='#1c1c1c';
+  wfEl.appendChild(s); wsegs.push(s);
+}
+document.getElementById('progTrack').addEventListener('click',function(e){
+  if(cur<0)return;
+  const r=this.getBoundingClientRect(), pct=(e.clientX-r.left)/r.width;
+  simEl=Math.floor(pct*simDur[cur]);
+  if(scReady) widget.seekTo(simEl*1000);
+  updateProg();
+});
+
+// ── PADS ─────────────────────────────────────────────────────
+const pg = document.getElementById('padGrid');
+TRACKS.forEach((t,i)=>{
+  const p=document.createElement('div'); p.className='pad';
+  p.innerHTML=`<span class="pn">${String(i+1).padStart(2,'0')}</span><span class="pt">${t}</span>`;
+  p.onclick=()=>{ initAudio(); playIndex(i); };
+  pg.appendChild(p);
+});
+
+// ── KNOBS ────────────────────────────────────────────────────
+// Each knob: drag up/down to change value
+// TUNE: playback pitch offset (-12 to +12 semitones)
+// FX: reverb wet/dry mix (0–100%)
+// FLTR: low-pass filter cutoff (200Hz – 20kHz)
+
+const knobDefs = {
+  knobTune: { min:-12, max:12, val:0,  ind:'indTune', disp:'vTune', fmt:v=>v>0?'+'+v.toFixed(1):v.toFixed(1), apply:v=>{/* pitch via detune on AudioBufferSource — shown as display only for SC */} },
+  knobFX:   { min:0,  max:1,  val:0,  ind:'indFX',   disp:'vFX',   fmt:v=>Math.round(v*100)+'%', apply:v=>{ if(wetGain){wetGain.gain.value=v; dryGain.gain.value=1-v*0.6;} } },
+  knobFLTR: { min:200,max:20000,val:20000, ind:'indFLTR', disp:'vFLTR', fmt:v=>v>=1000?(v/1000).toFixed(1)+'k':Math.round(v)+'Hz', apply:v=>{ if(filterNode) filterNode.frequency.value=v; } },
+};
+
+function rotDeg(val,min,max){ return -135 + ((val-min)/(max-min))*270; }
+function setKnob(id, val){
+  const d=knobDefs[id]; d.val=val;
+  const deg=rotDeg(val,d.min,d.max);
+  document.getElementById(d.ind).style.transform=`translateX(-50%) rotate(${deg}deg)`;
+  document.getElementById(d.disp).textContent=d.fmt(val);
+  d.apply(val);
+}
+
+// Init knob positions
+Object.keys(knobDefs).forEach(id=>setKnob(id,knobDefs[id].val));
+
+Object.keys(knobDefs).forEach(id=>{
+  const el=document.getElementById(id);
+  let startY=0, startVal=0;
+  el.addEventListener('mousedown',e=>{
+    startY=e.clientY; startVal=knobDefs[id].val;
+    const d=knobDefs[id];
+    const onMove=e2=>{
+      const dy=startY-e2.clientY; // drag up = increase
+      const range=d.max-d.min;
+      let nv=startVal+(dy/120)*range;
+      nv=Math.max(d.min,Math.min(d.max,nv));
+      setKnob(id,nv);
+    };
+    const onUp=()=>{ window.removeEventListener('mousemove',onMove); window.removeEventListener('mouseup',onUp); };
+    window.addEventListener('mousemove',onMove);
+    window.addEventListener('mouseup',onUp);
+    e.preventDefault();
+  });
+  el.addEventListener('touchstart',e=>{
+    startY=e.touches[0].clientY; startVal=knobDefs[id].val;
+    const d=knobDefs[id];
+    const onMove=e2=>{
+      const dy=startY-e2.touches[0].clientY;
+      const range=d.max-d.min;
+      let nv=startVal+(dy/120)*range;
+      nv=Math.max(d.min,Math.min(d.max,nv));
+      setKnob(id,nv);
+    };
+    const onUp=()=>{ window.removeEventListener('touchmove',onMove); window.removeEventListener('touchend',onUp); };
+    window.addEventListener('touchmove',onMove,{passive:false});
+    window.addEventListener('touchend',onUp);
+    e.preventDefault();
+  },{passive:false});
+});
+
+// ── INIT ─────────────────────────────────────────────────────
+initWidget();
+</script>
+</body>
+</html>
